@@ -250,6 +250,12 @@ body[fastanim] .wrapper#achcont > .wrapper#achcontent > span {
     --finish: none;
 }
 
+body[fastanim] .wrapper#achcontent > #title,
+body[fastanim] .wrapper#achcontent > #desc {
+    --scrollstart: calc(var(--transition) * 14);
+    --scrollend: calc(var(--displaytime) - var(--transition) * 4);
+}
+
 @keyframes fadein {
     to { opacity: 1; }
 }
@@ -260,7 +266,7 @@ body[fastanim] .wrapper#achcont > .wrapper#achcontent > span {
 
 body[fastanim] .wrapper#achcontent > #title,
 body[ss] .wrapper#achcontent > #title {
-    font-family: "customfont", "Titillium Web", "Roboto";
+    font-family: "customfont", "Titillium Web Regular", "Roboto";
 }
 
 body[ss] .wrapper#logo,
@@ -313,4 +319,25 @@ body:not([ss])[ssdisplay] .wrapper#bg {
 
 body:not([ss])[ssdisplay][fastanim] .wrapper#bg {
     --ssbrout: none;
+}
+
+#notifycard_title,
+#notifycard_desc,
+#notifycard_progresslbl,
+#notifycard_progressnum {
+    font-family: "customfont", "Titillium Web Regular", "Roboto";
+}
+
+#notifycard_title {
+    font-size: 1.1rem !important;
+}
+
+#notifycard_desc {
+    font-size: 1rem !important;
+}
+
+#notifycard_progresslbl,
+#notifycard_progressnum,
+#notifycard_shortcutbtn > span {
+    font-size: 0.9rem !important;
 }

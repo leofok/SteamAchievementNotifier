@@ -289,7 +289,7 @@ body[ss] #achicon {
 }
 
 .wrapper#achcontent > span {
-    font-family: "customfont","Source Sans Pro Light";
+    font-family: "customfont", "Source Sans Pro Light", "Roboto";
     font-size: calc(1.6rem * var(--fontsize));
     font-weight: bold;
     line-height: 1.25;
@@ -301,7 +301,12 @@ body:not([alldetails]) .wrapper#achcontent > span:not(:empty,:first-child) {
     margin-top: 0.4rem;
 }
 
-.wrapper#achcontent > #unlockmsg:has(> #decoration) + #title:not(:empty)::before {
+/* .wrapper#achcontent > #unlockmsg:has(> #decoration) + #title:not(:empty)::before {
+    content: attr(gs) attr(unit) " - ";
+} */
+
+.wrapper#achcontent > #unlockmsg:has(#decoration) + #title:not(:empty):not(:has(.scroller))::before,
+.wrapper#achcontent > #unlockmsg:has(#decoration) + #title:not(:empty) > .scroller::before {
     content: attr(gs) attr(unit) " - ";
 }
 
@@ -329,4 +334,15 @@ body:not([ss])[ssdisplay] .wrapper#bg {
 
 #achcontent > span:has(.scroller) {
     margin-right: 1rem;
+}
+
+#notifycard_title,
+#notifycard_desc,
+#notifycard_progresslbl,
+#notifycard_progressnum {
+    font-family: "customfont", "Source Sans Pro Light", "Roboto";
+}
+
+#notifycard_title {
+    font-weight: bold;
 }

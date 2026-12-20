@@ -28,6 +28,8 @@ export const sannotify = {
             percent: 0,
             unlocktime: new Date().toISOString(),
             ...info,
+            // Placeholder only starts the capture. `show()` supplies the localised notify, including `totalpercent`.
+            achnum: undefined,
             id,
             customisation,
             icon: fbimg,
@@ -51,6 +53,7 @@ export const sannotify = {
         const fbimg = sanhelper.setfilepath("img","sanlogosquare.svg")
         const gameiconpath = path.join(sanhelper.temp,"gameicon.png")
         const usegameicon = !ra && config.get(`customisation.${type}.usegameicon`) && fs.existsSync(gameiconpath)
+        const { unlocked = 0, total = 0 } = info.achnum ?? {}
  
         const notify: Notify = {
             // Generated id stays before `...info` so a caller-supplied early-capture id is kept.
@@ -63,6 +66,11 @@ export const sannotify = {
             unlocktime: new Date().toISOString(),
             icon: info.icon ?? (sanhelper.plattype(type) ? (customisation.customicons as CustomIcon).plat as string ?? sanhelper.setfilepath("img","ribbon.svg") : fbimg),
             gameicon: info.gameicon ?? (usegameicon ? gameiconpath : fbimg),
+            achnum: info.achnum && {
+                unlocked,
+                total,
+                totalpercent: total ? Math.floor(unlocked * 100 / total) : 0
+            },
             customisation
         }
  
